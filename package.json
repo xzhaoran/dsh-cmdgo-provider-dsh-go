@@ -1,0 +1,138 @@
+{
+  "name": "dsh-cmdgo-provider",
+  "version": "0.11.1-dshgo.1",
+  "description": "（DSH 0.3 + DSH Go 适配版）CommandCode Go 套餐供应商：/v1/generate CLI 网关接入 DSH 模型列表 + OAuth 登录（多账号池轮询/故障转移）+ 每账号 5 小时/周/月额度显示 + 会话右上角额度 HUD + 会话级缓存读/写与命中率台账 + 视觉模型多模态 + 工具调用双射与请求形状自愈 + DSH Go 原生面板（账号/额度/登录/计量/缓存台账）+ 输入框上方实时额度条与加号面板额度入口",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/native-view.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "commandcode",
+    "commandcode-go",
+    "cmdgo",
+    "llm-provider",
+    "oauth",
+    "dsh-go",
+    "android",
+    "dsh-go-plugin"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/cosmokit": "^1.10.0",
+    "@deepseek-ai/dsh-credentials": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-launch-environment": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-llm": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-timeout": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-util-values": "^0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.20.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xzhaoran/dsh-cmdgo-provider-dsh-go.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xzhaoran/dsh-cmdgo-provider-dsh-go/issues"
+  },
+  "homepage": "https://github.com/xzhaoran/dsh-cmdgo-provider-dsh-go#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": "CommandCode Go",
+    "icon": "credit-card",
+    "contributes": {
+      "panels": [
+        {
+          "id": "cmdgo",
+          "title": "CommandCode Go",
+          "icon": "credit-card",
+          "placement": [
+            "session.tab",
+            "features"
+          ],
+          "presentation": "page"
+        }
+      ],
+      "settings.items": [
+        {
+          "id": "cmdgo-settings",
+          "group": "ai",
+          "kind": "panel",
+          "label": "CommandCode Go",
+          "subtitle": "OAuth 登录 · 账号池 · 额度",
+          "icon": "credit-card",
+          "panel": "cmdgo"
+        }
+      ],
+      "quickPanel.entries": [
+        {
+          "id": "cmdgo-quick",
+          "label": "CommandCode",
+          "subtitle": "账号 · 额度 · 登录",
+          "icon": "credit-card",
+          "panel": "cmdgo"
+        }
+      ],
+      "chat.header.actions": [
+        {
+          "id": "cmdgo-header",
+          "label": "CC Go",
+          "icon": "credit-card",
+          "panel": "cmdgo"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "quota",
+          "icon": "coin",
+          "panel": "cmdgo"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "cmdgo-quota",
+          "label": "CC额度",
+          "icon": "coin",
+          "panel": "cmdgo"
+        }
+      ]
+    }
+  }
+}
